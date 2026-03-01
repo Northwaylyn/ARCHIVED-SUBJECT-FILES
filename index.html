@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Archive - Subject Files</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+body {
+    background: url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Overlay gelap */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* Container */
+.container {
+    width: 85%;
+    margin: 80px auto;
+}
+
+/* Judul */
+h1 {
+    text-align: center;
+    margin-bottom: 60px;
+    letter-spacing: 3px;
+    animation: glitch 2s infinite;
+}
+
+/* Subject Box */
+.subject {
+    margin-bottom: 60px;
+    padding: 25px;
+    border-left: 4px solid red;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    transition: 0.3s;
+}
+
+.subject:hover {
+    transform: scale(1.02);
+}
+
+/* Role di atas */
+.role {
+    font-size: 14px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    opacity: 0.7;
+}
+
+/* Status warna */
+.active { color: #00ff88; }
+.observer { color: #ffcc00; }
+.deceased { color: #ff3b3b; }
+
+ul {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+/* Glitch effect */
+@keyframes glitch {
+    0% { text-shadow: 2px 0 red; }
+    20% { text-shadow: -2px 0 cyan; }
+    40% { text-shadow: 2px 2px red; }
+    60% { text-shadow: -2px -2px cyan; }
+    80% { text-shadow: 2px -2px red; }
+    100% { text-shadow: -2px 2px cyan; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>ARCHIVED SUBJECT FILES</h1>
+
+<div class="subject">
+<div class="role deceased">ROLE: SUBJEK UTAMA</div>
+<h2>Raka Elang Mahardika</h2>
+<ul>
+<li>Mantan siswa kelas XI F2 D</li>
+<li>Inisiator konsep permainan berbasis pengungkapan rahasia</li>
+<li>Riwayat isolasi sosial progresif 6 bulan terakhir</li>
+<li>Memiliki arsip digital berisi data personal 8 individu</li>
+<li>Status: Deceased</li>
+<li>Kategori: Pemicu Awal</li>
+</ul>
+</div>
+
+<div class="subject">
+<div class="role observer">ROLE: MASTERMIND</div>
+<h2>Arkan Pradipta</h2>
+<ul>
+<li>Memicu perubahan dinamika sosial subjek utama</li>
+<li>Pelaku pertama dalam insiden perundungan</li>
+<li>Mengakses dan memodifikasi arsip digital Raka</li>
+<li>Status: Observer</li>
+<li style="color:#ff3b3b; animation: glitch 1.5s infinite;">
+Player: Tidak Terdeteksi
+</li>
+</ul>
+</div>
+
+<div class="subject">
+<div class="role active">ROLE: PEMAIN AKTIF</div>
+<h2>Valeria Natasya</h2>
+<ul>
+<li>Partisipan pasif dalam dinamika sosial kelas</li>
+<li>Menyaksikan insiden tanpa intervensi</li>
+<li>Riwayat komunikasi privat dihapus</li>
+<li>Status: Pemain Aktif</li>
+<li>Tingkat Risiko: Sedang</li>
+</ul>
+</div>
+
+<div class="subject">
+<div class="role active">ROLE: PEMAIN AKTIF</div>
+<h2>Keisha Anindya</h2>
+<ul>
+<li>Penyebaran narasi negatif</li>
+<li>Kontribusi dalam grup komunikasi tertutup</li>
+<li>Konflik personal terkait rahasia internal</li>
+<li>Status: Pemain Aktif</li>
+<li>Tingkat Risiko: Tinggi</li>
+</ul>
+</div>
+
+<div class="subject">
+<div class="role active">ROLE: PEMAIN AKTIF</div>
+<h2>Aurel Maharani</h2>
+<ul>
+<li>Partisipan verbal dalam insiden</li>
+<li>Unggahan sindiran terhadap subjek utama</li>
+<li>Indikasi rasa bersalah tertunda</li>
+<li>Status: Pemain Aktif</li>
+<li>Tingkat Risiko: Sedang</li>
+</ul>
+</div>
+
+<div class="subject">
+<div class="role active">ROLE: PEMAIN AKTIF</div>
+<h2>Celine Octavira</h2>
+<ul>
+<li>Hadir dalam mayoritas insiden</li>
+<li>Pengambilan konten visual saat kejadian</li>
+<li>Upaya penghapusan bukti digital</li>
+<li>Status: Pemain Aktif</li>
+<li>Tingkat Risiko: Tinggi</li>
+</ul>
+</div>
+
+<div class="subject">
+<div class="role active">ROLE: PEMAIN AKTIF</div>
+<h2>Nayla Kirana Putri</h2>
+<ul>
+<li>Mengetahui informasi sensitif</li>
+<li>Tidak melaporkan kejadian</li>
+<li>Menyimpan rekaman percakapan lama</li>
+<li>Status: Pemain Aktif</li>
+<li>Tingkat Risiko: Rendah – Observasional</li>
+</ul>
+</div>
+
+<div class="subject">
+<div class="role active">ROLE: PEMAIN AKTIF</div>
+<h2>Davin Mahesa</h2>
+<ul>
+<li>Provokasi verbal</li>
+<li>Memicu eskalasi insiden</li>
+<li>Tidak menunjukkan penyesalan</li>
+<li>Status: Pemain Aktif</li>
+<li>Tingkat Risiko: Tinggi</li>
+</ul>
+</div>
+
+<div class="subject">
+<div class="role active">ROLE: PEMAIN AKTIF</div>
+<h2>Farel Abimanyu</h2>
+<ul>
+<li>Tindakan fisik ringan</li>
+<li>Motif ikut-ikutan</li>
+<li>Indikasi ketakutan tinggi</li>
+<li>Status: Pemain Aktif</li>
+<li>Tingkat Risiko: Tidak Stabil</li>
+</ul>
+</div>
+
+</div>
+
+<div style="text-align:center; margin: 80px;">
+<a href="vote.html" style="color:#00ff88; text-decoration:none; border:1px solid #00ff88; padding:10px 20px;">
+ENTER VOTING SYSTEM
+</a>
+</div>
+
+<div style="text-align:center; margin: 20px;">
+<a href="history.html" style="color:#ff3b3b; text-decoration:none; border:1px solid #ff3b3b; padding:10px 20px;">
+VIEW GAME HISTORY
+</a>
+</div>
+
+</body>
+</html>

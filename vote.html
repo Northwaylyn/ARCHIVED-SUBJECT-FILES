@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voting System</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+body {
+    background: url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+
+/* overlay */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.75);
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* container tengah */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 80px;
+}
+
+/* Judul glitch */
+h1 {
+    margin-bottom: 50px;
+    animation: glitch 2s infinite;
+}
+
+/* Card nama */
+.card {
+    width: 300px;
+    background: rgba(0,0,0,0.65);
+    padding: 20px;
+    margin: 15px;
+    text-align: center;
+    border: 2px solid red;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    border-color: #00ff88;
+}
+
+/* Tombol */
+button {
+    margin-top: 15px;
+    padding: 8px 20px;
+    background: black;
+    border: 1px solid #00ff88;
+    color: #00ff88;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00ff88;
+    color: black;
+}
+
+/* Vote Count */
+.vote-count {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #ffcc00;
+}
+
+/* glitch */
+@keyframes glitch {
+    0% { text-shadow: 2px 0 red; }
+    20% { text-shadow: -2px 0 cyan; }
+    40% { text-shadow: 2px 2px red; }
+    60% { text-shadow: -2px -2px cyan; }
+    80% { text-shadow: 2px -2px red; }
+    100% { text-shadow: -2px 2px cyan; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>VOTING TERMINATION PROTOCOL</h1>
+
+<div class="card">
+<h2>Arkan</h2>
+<button onclick="vote('arkan')">VOTE</button>
+<div class="vote-count" id="arkan-count">Votes: 0</div>
+</div>
+
+<div class="card">
+<h2>Valeria</h2>
+<button onclick="vote('valeria')">VOTE</button>
+<div class="vote-count" id="valeria-count">Votes: 0</div>
+</div>
+
+<div class="card">
+<h2>Keisha</h2>
+<button onclick="vote('keisha')">VOTE</button>
+<div class="vote-count" id="keisha-count">Votes: 0</div>
+</div>
+
+<div class="card">
+<h2>Davin</h2>
+<button onclick="vote('davin')">VOTE</button>
+<div class="vote-count" id="davin-count">Votes: 0</div>
+</div>
+
+<div class="card">
+<h2>Celine</h2>
+<button onclick="vote('celine')">VOTE</button>
+<div class="vote-count" id="celine-count">Votes: 0</div>
+</div>
+
+</div>
+
+<script>
+function vote(name) {
+
+    // Cek apakah sudah pernah vote
+    if (localStorage.getItem("sudahVote")) {
+        alert("Anda sudah melakukan voting.");
+        return;
+    }
+
+    // Tambah vote
+    let count = localStorage.getItem(name);
+    if (!count) {
+        count = 0;
+    }
+    count++;
+    localStorage.setItem(name, count);
+
+    // Tandai sudah vote
+    localStorage.setItem("sudahVote", "true");
+
+    // Update tampilan
+    document.getElementById(name + "-count").innerText = "Votes: " + count;
+
+    // Disable semua tombol
+    let buttons = document.querySelectorAll("button");
+    buttons.forEach(btn => {
+        btn.disabled = true;
+        btn.style.opacity = "0.5";
+        btn.style.cursor = "not-allowed";
+    });
+
+    // Tampilkan pesan
+    let message = document.createElement("div");
+    message.innerHTML = "<br><h2 style='color:#00ff88;'>✓ Vote terkirim.</h2><p style='color:#ffcc00;'>Tunggu pemain lain.</p>";
+    message.style.marginTop = "40px";
+    message.style.textAlign = "center";
+
+    document.querySelector(".container").appendChild(message);
+}
+
+function loadVotes() {
+    let names = ["arkan","valeria","keisha","davin","celine"];
+    names.forEach(name => {
+        let count = localStorage.getItem(name) || 0;
+        document.getElementById(name + "-count").innerText = "Votes: " + count;
+    });
+
+    // Kalau sudah vote sebelumnya
+    if (localStorage.getItem("sudahVote")) {
+        let buttons = document.querySelectorAll("button");
+        buttons.forEach(btn => {
+            btn.disabled = true;
+            btn.style.opacity = "0.5";
+            btn.style.cursor = "not-allowed";
+        });
+
+        let message = document.createElement("div");
+        message.innerHTML = "<br><h2 style='color:#00ff88;'>✓ Vote terkirim.</h2><p style='color:#ffcc00;'>Tunggu pemain lain.</p>";
+        message.style.marginTop = "40px";
+        message.style.textAlign = "center";
+
+        document.querySelector(".container").appendChild(message);
+    }
+}
+
+loadVotes();
+</script>
+
+</body>
+</html>

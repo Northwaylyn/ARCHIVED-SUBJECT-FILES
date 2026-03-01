@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Archive</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+body {
+    background: url('bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+}
+
+body::before {
+    content:"";
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.75);
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.container {
+    width: 85%;
+    margin: 80px auto;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 50px;
+    animation: glitch 2s infinite;
+}
+
+button {
+    margin: 15px;
+    padding: 12px 30px;
+    background: black;
+    border: 1px solid #00ff88;
+    color: #00ff88;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background:#00ff88;
+    color:black;
+}
+
+.game-box {
+    display:none;
+    margin-top:40px;
+    padding:30px;
+    background: rgba(0,0,0,0.65);
+    border-left: 4px solid red;
+    text-align:left;
+}
+
+.active-text { color:#00ff88; }
+.deceased-text { color:#ff3b3b; }
+.voted-text { color:#ffcc00; }
+
+@keyframes glitch {
+    0% { text-shadow: 2px 0 red; }
+    20% { text-shadow: -2px 0 cyan; }
+    40% { text-shadow: 2px 2px red; }
+    60% { text-shadow: -2px -2px cyan; }
+    80% { text-shadow: 2px -2px red; }
+    100% { text-shadow: -2px 2px cyan; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>GAME HISTORY ARCHIVE</h1>
+
+<button onclick="toggleGame('g1')">GAME 1 — Truth or Dare</button>
+<button onclick="toggleGame('g2')">GAME 2 — Call Out</button>
+<button onclick="toggleGame('g3')">GAME 3 — Werewolf</button>
+
+<!-- GAME 1 -->
+<div id="g1" class="game-box">
+<h2>Truth or Dare</h2>
+<p><span class="deceased-text">Farel Abimanyu — Deceased</span> (Salah memilih target)</p>
+<p><span class="deceased-text">Aurel Maharani — Deceased</span> (Terdeteksi berbohong)</p>
+</div>
+
+<!-- GAME 2 -->
+<div id="g2" class="game-box">
+<h2>Call Out</h2>
+<p>Tidak ada korban pada fase ini.</p>
+<br>
+<p>Hasil Kejujuran:</p>
+<p>Keisha Anindya — Berbohong</p>
+<p>Valeria Natasya — Berbohong</p>
+<p>Nayla Kirana Putri — <span class="active-text">Jujur</span></p>
+<p>Celine Octavira — Berbohong</p>
+<p>Davin Mahesa — <span class="active-text">Jujur</span></p>
+<p>Arkan Pradipta — <span class="active-text">Jujur</span></p>
+</div>
+
+<!-- GAME 3 -->
+<div id="g3" class="game-box">
+<h2>Werewolf</h2>
+<p>Valeria — Role: Werewolf (<span class="voted-text">Voted Out</span>)</p>
+<p>Celine — Role: Detective (<span class="voted-text">Voted Out</span>)</p>
+<p>Keisha — Role: Warga (<span class="active-text">Active</span>)</p>
+<p>Davin — Role: Medic (<span class="deceased-text">Deceased</span>)</p>
+
+<br><br>
+<p><strong>JUMLAH PESERTA TERDAFTAR:</strong> 7</p>
+<p><strong>JUMLAH PESERTA DI RUANGAN:</strong> 8</p>
+</div>
+
+</div>
+
+<script>
+function toggleGame(id) {
+    let games = document.querySelectorAll(".game-box");
+    games.forEach(game => {
+        game.style.display = "none";
+    });
+    document.getElementById(id).style.display = "block";
+}
+</script>
+
+</body>
+</html>
